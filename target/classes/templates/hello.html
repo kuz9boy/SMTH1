@@ -1,0 +1,23 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Сообщения</title>
+</head>
+<body>
+<form method="post" action="/" accept-charset="UTF-8" th:object="${messageForm}">
+    <input type="text" name="text" placeholder="Введите сообщение" />
+    <input type="text" name="tag" placeholder="Tag" />
+    <button type="submit">Добавить</button>
+</form>
+<div>Список сообщений</div>
+<form method="post" action="/filter" accept-charset="UTF-8">
+    <input type="text" name="filter" placeholder="Введите тег" />
+    <button type="submit">Найти</button>
+</form>
+<div th:each="message : ${messages}">
+    <b th:text="${message.id}"></b>
+    <span th:text="${message.text}"></span>
+    <i th:text="${message.tag}"></i>
+</div>
+</body>
+</html>
